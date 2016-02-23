@@ -35,7 +35,7 @@ It is also possible to use another MPI library than Open MPI and it might be nec
 
 Once the dependencies have been installed, you can get the latest version of the code from the repository by typing the following command into a terminal window:
 ```
-git clone https://github.com/shadowfax??
+git clone https://github.com/AstroUGent/shadowfax
 ```
 This downloads the entire repository into a new folder `shadowfax` inside the current folder. We will call the path to the main folder `SHADOWFAX_PATH` below. If you e.g. call the `git` command from `/home/username/Programs/`, `SHADOWFAX_PATH` will be `/home/username/Programs/shadowfax`.
 
@@ -74,7 +74,7 @@ The other dependencies need to be manually installed:
 
 The rest of the installation process is similar to that on Linux systems. To obtain the latest version of the code, type the following command from a terminal window:
 ```
-git clone https://github.com/shadowfax??
+git clone https://github.com/AstroUGent/shadowfax
 ```
 This downloads the entire repository into a new folder `shadowfax` inside the current folder. We will call the path to the main folder `SHADOWFAX_PATH` below. If you e.g. call the `git` command from `/home/username/Programs/`, `SHADOWFAX_PATH` will be `/home/username/Programs/shadowfax`.
 
