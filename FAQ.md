@@ -15,5 +15,5 @@ make: *** [all] Error 2
 ```
 This can be fixed by adding the `DMPICH_IGNORE_CXX_SEEK` flag to the compiler flags, which is done by the `NO_MPI_SEEK` flag for `cmake`. When configuring using `cmake`, use:
 ```
-cmake -DCMAKE_BUILD_TYPE=Release -DNO_MPI_SEEK ...
+cmake -DCMAKE_BUILD_TYPE=Release -DNO_MPI_SEEK=True ...
 ```
