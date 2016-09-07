@@ -63,3 +63,54 @@ This sideprogram takes on required parameter:
 
 This sideprogram takes a single, required parameter:
  - `filename`: name of an ASCII file containing the 3D positions of a set of points that needs to be sorted
+
+# `icmaker2d` and `icmaker3d`
+
+These programs have two modes: a mode that creates an initial condition file
+from an XML file containing a geometrical description of the simulation box and
+its contents, and a mode that creates a predefined initial condition that is
+hardcoded in the program. Both modes have the following (optional) parameters:
+ - `ncell`: number of cells to generate. If both gas and dark matter need to be generated, the same number is used for both components.
+ - `mode`: type of grid to generate. Either `rand` for a density sampled random grid that is relaxed by applying Lloyd's algorithm, or `cart` for a Cartesian grid. `rand` is default. For a Cartesian grid, the number of cells can deviate slightly from what is requested, as this number will be a second or third power of an integer number.
+ - `type`: format of initial condition file to generate. Defaults to the default Gadget snapshot format
+ - `filename`: name of the generated initial condition file. Defaults to `icfile.hdf5`
+ - `output_mass`: flag that can be used to output the masses to the initial condition file. Use this if you want to use the generated initial condition as initial condition for an SPH code like Gadget2 or SWIFT
+
+The first mode (XML file) has two additional parameters:
+ - `setup`: name of the XML file containing the description of the simulation box
+ - `seed`: seed value for the random number generator
+
+The second mode (predefined initial condition) has one additional parameter:
+ - `predefined`: number of a predefined initial condition. Valid options are: Gresho vortex (0), Sedov-Taylor blastwave (1), experimental isolated dwarf galaxy (2), Kelvin-Helmholtz test (3), Evrard collapse test (4), N-body test (5)
+
+The parameters `setup` and `predefined` are mutually exclusive, and one of them
+needs to be present.
+
+# `vtkmaker2d` and `vtkmaker3d`
+
+These programs have one required parameter:
+ - `filename`: name of the snapshot file to read
+
+and three additional parameters:
+ - `type`: format of the snapshot file. Defaults to the default Gadget format
+ - `delaunay`: output the Delaunay tesselation
+ - `voronoi`: output the Voronoi tesselation
+
+If `delaunay` is specified and `voronoi` is not, the Delaunay tesselation is
+written out. In all other cases (nothing specified, only `voronoi` specified, or
+both `voronoi` and `delaunay` specified), the Voronoi grid is written out.
+
+# `myGIZMO3d`, `lloydmaker2d` and `lloydmaker3d`
+
+These programs have one required parameter:
+ - `filename`: name of an initial condition file to read
+
+and one additional parameter
+ - `type`: format of the initial condition file, defaults to the default Gadget format
+
+# `myTenet2d` and `myTenet3d`
+
+These programs have one optional parameter, which is specified as a single
+number, without `--`, and which represents the order of the basis functions that
+should be used. Note that these programs are highly experimental and should not
+be used for anything else than testing the TENET algorithm.
