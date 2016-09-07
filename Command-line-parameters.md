@@ -81,6 +81,7 @@ hardcoded in the program. Both modes have the following (optional) parameters:
  - `type`: format of initial condition file to generate. Defaults to the default Gadget snapshot format
  - `filename`: name of the generated initial condition file. Defaults to `icfile.hdf5`
  - `output_mass`: flag that can be used to output the masses to the initial condition file. Use this if you want to use the generated initial condition as initial condition for an SPH code like Gadget2 or SWIFT
+ - `numlloyd`: number of Lloyd iterations used to regularize the grid
 
 The first mode (XML file) has two additional parameters:
  - `setup`: name of the XML file containing the description of the simulation box
